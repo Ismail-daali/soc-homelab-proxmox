@@ -32,6 +32,51 @@ This project focuses on building a personal Security Operations Center (SOC) hom
 | Debian / Ubuntu | Linux operating systems |
 | UTM / VMware Fusion | Virtualization environments |
 
+
+## 🗺️ SOC Architecture
+
+```mermaid
+flowchart TD
+    MAC["MacBook Pro - Nmap and SSH Tests"]
+
+    subgraph PVE["Proxmox VE - UTM"]
+        NET["Network Bridge - vmbr0"]
+        LXC["LXC Containers - IT Services"]
+        IDS["Suricata IDS"]
+        LOG["eve.json"]
+        AGENT["Wazuh Agent"]
+        FIM["File Integrity Monitoring"]
+        SSH["SSH Authentication Logs"]
+
+        NET --> LXC
+        NET --> IDS
+        IDS --> LOG
+        LOG --> AGENT
+        FIM --> AGENT
+        SSH --> AGENT
+    end
+
+    subgraph SIEM["Ubuntu - VMware Fusion"]
+        MANAGER["Wazuh Manager"]
+        INDEXER["Wazuh Indexer"]
+        DASH["Wazuh Dashboard"]
+
+        MANAGER --> INDEXER
+        INDEXER --> DASH
+    end
+
+    MAC --> NET
+    AGENT -->|Tailscale VPN| MANAGER
+
+    style PVE fill:#fff3e0,stroke:#e57000,color:#333
+    style SIEM fill:#e3f2fd,stroke:#005571,color:#333
+    style IDS fill:#ef4444,color:#fff
+    style AGENT fill:#005571,color:#fff
+    style MAC fill:#374151,color:#fff
+```
+
+
+
 ## 🏗️ Infrastructure
 
 The homelab includes 12 LXC resources, including one template, with services such as DNS, Apache, LDAP, Samba, NFS, Proxy and Certificate Authority.
