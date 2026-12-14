@@ -34,26 +34,49 @@ This project focuses on building a personal Security Operations Center (SOC) hom
 
 
 
+
 ## 🗺️ SOC Architecture
 
 ```mermaid
 flowchart TD
-    A["MacBook Pro - Nmap / SSH"] --> B["Proxmox VE"]
-    B --> C["LXC Containers"]
-    B --> D["Suricata IDS"]
-    D -->|eve.json| E["Wazuh Agent"]
-    F["SSH Logs & FIM"] --> E
-    E -->|Tailscale VPN| G["Wazuh Manager"]
-    G --> H["Wazuh Indexer"]
-    H --> I["Wazuh Dashboard"]
+    MAC["MacBook Pro - Nmap and SSH Tests"]
 
-    classDef orange fill:#e57000,color:#fff,stroke:#e57000
-    classDef blue fill:#005571,color:#fff,stroke:#38bdf8
-    classDef red fill:#b91c1c,color:#fff,stroke:#ef4444
-    class B orange
-    class D red
-    class E,G,H,I blue
+    subgraph PVE["Proxmox VE - UTM"]
+        NET["Network Bridge - vmbr0"]
+        LXC["LXC Containers - IT Services"]
+        IDS["Suricata IDS"]
+        LOG["eve.json"]
+        AGENT["Wazuh Agent"]
+        FIM["File Integrity Monitoring"]
+        SSH["SSH Authentication Logs"]
+
+        NET --> LXC
+        NET --> IDS
+        IDS --> LOG
+        LOG --> AGENT
+        FIM --> AGENT
+        SSH --> AGENT
+    end
+
+    subgraph SIEM["Ubuntu - VMware Fusion"]
+        MANAGER["Wazuh Manager"]
+        INDEXER["Wazuh Indexer"]
+        DASH["Wazuh Dashboard"]
+
+        MANAGER --> INDEXER
+        INDEXER --> DASH
+    end
+
+    MAC --> NET
+    AGENT -->|Tailscale VPN| MANAGER
+
+    style PVE fill:#fff3e0,stroke:#e57000,color:#333
+    style SIEM fill:#e3f2fd,stroke:#005571,color:#333
+    style IDS fill:#ef4444,color:#fff
+    style AGENT fill:#005571,color:#fff
+    style MAC fill:#374151,color:#fff
 ```
+
 
 
 
