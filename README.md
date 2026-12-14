@@ -111,6 +111,33 @@ Suricata monitors network traffic on the Proxmox bridge interface. Security even
 - Centralized security alert collection.
 - Successful detection of controlled security simulations.
 
+## 📸 Detection Evidence
+
+### 1. Proxmox Infrastructure
+![Proxmox](screenshots/captures-publication/capture-1.png)
+
+### 2. Wazuh Endpoint Monitoring
+![Endpoints](screenshots/captures-publication/capture-2.png)
+
+### 3. SSH Authentication Failures
+![SSH Detection](screenshots/captures-publication/capture-3.png)
+
+### 4. MITRE ATT&CK Analysis
+![MITRE](screenshots/captures-publication/capture-4.png)
+
+### 5. File Integrity Monitoring
+![FIM](screenshots/captures-publication/capture-5.png)
+
+### 6. File Modification Analysis
+![FIM Details](screenshots/captures-publication/capture-6.png)
+
+### 7. Suricata Port Scan Detection
+![IDS Detection](screenshots/captures-publication/capture-7.png)
+
+### 8. Network Alert Investigation
+![IDS Analysis](screenshots/captures-publication/capture-8.png)
+
+
 ## 🔐 Security and Ethics
 
 All security tests were conducted exclusively within my personal, authorized lab environment.
